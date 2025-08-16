@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Produto Rápido e incrível!</title>
+  <style>
+    /* Seu CSS original mantido */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Arial';
+      background: linear-gradient(-45deg, #1f1c2c, #a976a7, #e68df8, #89479b);
+      background-size: 400% 400%;
+      animation: backgroundAnimation 15s ease infinite;
+      color: #f0f0f0;
+      overflow-x: hidden;
+    }
+    header {
+      background: linear-gradient(90deg, #a663ad, #8f5b97);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      animation: glow 3s infinite alternate;
+      border-radius: 0 0 15px 15px;
+    }
+    header .logo {
+      font-weight: bold;
+      font-size: 24px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+    header nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      position: relative;
+    }
+    header nav a::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 2px;
+      background: #fff;
+      transition: width 0.3s;
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+    }
+    header nav a:hover::after { width: 100%; }
+    .hero { text-align: center; padding: 100px 20px 80px; animation: fadeIn 2s ease-in; }
+    .hero p { font-size: 30px; color: #ddd; margin-bottom: 40px; }
+    .hero h1 {
+      font-size: 35px;
+      background: linear-gradient(90deg, #602f62, #5a266d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #9d6cac, #62306e);
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 50px;
+      box-shadow: 0 0 20px rgba(135, 10, 147, 0.5);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn-primary:hover { transform: scale(1.1); box-shadow: 0 0 30px rgba(74, 2, 100, 0.7); }
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 80px 20px;
+      flex-wrap: wrap;
+    }
+    .feature-box {
+      background: linear-gradient(135deg, #2b2b2b, #3d3d3d);
+      padding: 30px;
+      width: 280px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-box strong {
+      display: block;
+      margin-bottom: 12px;
+      color: #c623f3;
+      font-size: 25px;
+      text-shadow: 0 0 5px rgba(74, 9, 80, 0.5);
+    }
+    .feature-box:hover { transform: translateY(-10px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+    .contact-link { text-align: center; margin: 50px 0; }
+    .contact-link a {
+      color: #a73ca7; text-decoration: none; font-weight: bolder;
+      border-bottom: 2px solid transparent; transition: border-color 0.3s;
+    }
+    .contact-link a:hover { border-color: #74127e; }
+    .contact-form {
+      max-width: 450px;
+      margin: 0 auto 60px;
+      padding: 35px;
+      background: linear-gradient(135deg, #2b2b2b, #3d3d3d);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%; padding: 14px; margin-bottom: 15px;
+      background-color: #dbd7dc; border: 1px solid #b590b5;
+      color: rgb(63, 3, 91); border-radius: 8px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      border-color: #7308a9; box-shadow: 0 0 12px rgba(112, 14, 158, 0.4); outline: none;
+    }
+    .contact-form button {
+      background: linear-gradient(90deg, #d988e4, #930db9);
+      border: none; padding: 14px; width: 100%;
+      font-weight: bold; color: white; border-radius: 50px;
+      cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .contact-form button:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(119, 11, 129, 0.6); }
+    footer { text-align: center; padding: 20px; background-color: #1f1c2c; color: #aaa; border-top: 1px solid #444; }
+    @keyframes glow { from { box-shadow: 0 0 10px rgba(108, 13, 127, 0.3); } to { box-shadow: 0 0 30px rgba(53, 0, 66, 0.6); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes backgroundAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🛒Produto</div>
+  <nav>
+    <a href="#features">Funcionalidades</a>
+    <a href="#contact">Contato</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Descubra o produto que vai transformar seu dia!</h1>
+  <p>Simples, poderoso, eficiente. Descubra como nosso produto pode facilitar sua vida de forma incrível.</p>
+  <button class="btn-primary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">QUERO SABER MAIS</button>
+</section>
+
+<section id="features" class="features">
+  <div class="feature-box">
+    <strong>⚡ Rápido</strong>
+    Velocidade é essencial. Nossa solução é otimizada para entregar resultados em tempo recorde.
+  </div>
+  <div class="feature-box">
+    <strong>✅ Seguro</strong>
+    Com foco em segurança, seus dados estão sempre protegidos conosco.
+  </div>
+  <div class="feature-box">
+    <strong>📝 Inteligente</strong>
+    Recursos que se adaptam às suas necessidades com tecnologia de ponta.
+  </div>
+</section>
+
+<div class="contact-link">
+  <a href="#contact">Entre em Contato</a>
+</div>
+
+<section id="contact" class="contact-form">
+  <form id="fakeForm">
+    <input type="text" name="nome" placeholder="Seu nome" required>
+    <input type="email" name="email" placeholder="Seu e-mail" required>
+    <textarea name="mensagem" rows="4" placeholder="Sua mensagem" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+</section>
+
+<footer>
+  © 2025 Produto Rápido e Incrível!
+</footer>
+
+<script>
+  document.getElementById("fakeForm").addEventListener("submit", function(e) {
+    e.preventDefault(); // Impede envio real
+    alert("Obrigada pela mensagem! Em breve te retornaremos pelo e-mail cadastrado!");
+    this.reset(); // Limpa os campos após 'envio'
+  });
+</script>
+
+</body>
+</html>
